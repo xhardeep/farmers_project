@@ -12,7 +12,7 @@ free.**
 
 ## Who we serve
 
-First the smallest farmers: low-literacy, voice-first, WhatsApp (or SMS/call) only,
+First the smallest farmers: low-literacy, voice-first, on a simple phone app (SMS/call later),
 one crop at a time. If it works for them, it works for everyone.
 
 ## What success looks like

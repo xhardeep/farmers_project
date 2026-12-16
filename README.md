@@ -22,8 +22,8 @@ Farmers Project gives every farmer a pocket agronomist:
 - 📈 **Mandi prices** — nearest markets' prices, every week, as a voice note
 - 🔔 **Season reminders** — sowing, spray and harvest windows for their crop
 
-Voice-first, WhatsApp-first, works in Punjabi, Hindi and every language farmers speak.
-No app to download. No smartphone expertise needed.
+Map-first and Punjabi-first, works on any phone. Pick your field on a map and
+get weather, soil and satellite vegetation view for that exact spot.
 
 ## Principles
 
@@ -48,8 +48,8 @@ Read `CONTRIBUTING.md` to start. Every contribution — including a farmer corre
 ## Status
 
 🚧 **Pre-launch / concierge pilot phase.** Wedge locked: **Punjab — wheat (Rabi)
-and rice/paddy (Kharif), Punjabi first.** A human + AI team answers farmers manually on
-WhatsApp while we learn. Automation comes only after farmers say it works.
+and rice/paddy (Kharif), Punjabi first.** A human + AI team supports farmers manually
+in the app while we learn. Automation comes only after farmers say it works.
 See `docs/ROADMAP.md`.
 
 ## 📱 The App — ਕਿਸਾਨ ਐਪ (Android + iPhone, one lightweight PWA)
@@ -57,8 +57,9 @@ See `docs/ROADMAP.md`.
 **Live:** https://xhardeep.github.io/farmers_project/ — open on a phone, tap
 *Install / Add to Home Screen*. ~50 KB, works offline, Punjabi-first.
 
-Weather + spray advice · crop photo help · wheat/rice MSP & mandi info ·
-season calendar · WhatsApp expert help. Details + install guide: [`app/README.md`](app/README.md).
+📍 Tap-to-pin field map (satellite vegetation view included) · weather, soil &
+elevation for your field · spray advice · crop photo help · wheat/rice MSP &
+mandi info · season calendar. Details + install guide: [`app/README.md`](app/README.md).
 
 ## Project layout
 
@@ -70,7 +71,7 @@ farmers_project/
 ├── docs/
 │   ├── MISSION.md       # why, for whom, success = farmer income
 │   ├── ROADMAP.md       # wedge → 100 farmers → automation → next crops
-│   ├── ARCHITECTURE.md  # WhatsApp-first, provider-agnostic design
+│   ├── ARCHITECTURE.md  # map-first PWA, provider-agnostic data sources
 │   ├── SAFETY.md        # diagnosis trust rules (non-negotiable)
 │   └── FARMER_INTERVIEWS.md  # week-1 interview script (EN/HI/PA)
 ├── prompts/

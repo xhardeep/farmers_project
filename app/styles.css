@@ -115,6 +115,33 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 6px}
 }
 .nav-btn span{font-size:.68rem;font-weight:700}
 .nav-btn.active{color:var(--green)}
+/* ---- Field map ---- */
+.mapwrap{
+  position:relative;height:340px;border-radius:14px;overflow:hidden;
+  background:#dce8d2;border:1px solid var(--line);touch-action:none;
+  user-select:none;-webkit-user-select:none;cursor:crosshair;
+}
+.tiles{position:absolute;inset:0}
+.tiles img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}
+.pin{
+  position:absolute;transform:translate(-50%,-92%);font-size:34px;line-height:1;
+  pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));z-index:3;
+}
+.seg{position:absolute;top:10px;left:10px;display:flex;z-index:4;
+  background:rgba(255,255,255,.94);border-radius:999px;overflow:hidden;
+  box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.seg button{border:0;background:none;padding:8px 12px;font-weight:700;font-size:.82rem;
+  cursor:pointer;color:var(--ink);font-family:inherit}
+.seg button.active{background:var(--green2);color:#fff}
+.mapbtns{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.mapbtns button{
+  width:40px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.95);
+  font-size:1.15rem;font-weight:800;color:var(--green);cursor:pointer;
+  box-shadow:0 1px 6px rgba(0,0,0,.25);font-family:inherit;
+}
+.attr{position:absolute;bottom:5px;right:6px;z-index:4;font-size:10px;
+  background:rgba(255,255,255,.82);padding:1px 6px;border-radius:6px;color:#444}
+.nav-btn span{font-size:.64rem}
 footer{text-align:center;color:var(--muted);font-size:.78rem;padding:8px 16px 4px}
 a{color:var(--green2)}
 @media(min-width:640px){ .quick{grid-template-columns:repeat(4,1fr)} }

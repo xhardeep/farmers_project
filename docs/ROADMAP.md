@@ -10,7 +10,7 @@
 - [ ] Recruit 1–2 agronomist verifiers (extension officer / KVK / experienced farmer)
 
 ## Phase 1 — Concierge pilot (Weeks 2–6)
-- [ ] WhatsApp number live; human + AI answer every query manually
+- [ ] App (PWA) live with field-map; human + AI answer every query manually
 - [ ] 25–30 farmers, ONE village, via one trusted local partner
       (dealer / cooperative society / FPO / panchayat)
 - [ ] 4 jobs only: photo diagnosis, weather risk, mandi price, season reminders
@@ -18,7 +18,7 @@
 - **Exit:** farmers return unprompted; expert agreement with AI ≥ 85%
 
 ## Phase 2 — Automation (Weeks 6–12)
-- [ ] WhatsApp automation per `ARCHITECTURE.md` (voice transcription → LLM →
+- [ ] In-app automation per `ARCHITECTURE.md` (voice transcription → LLM →
       human review queue for low-confidence cases)
 - [ ] Weather alerts (Open-Meteo), weekly mandi prices (Agmarknet/eNAM public data)
 - [ ] Grow to 100 farmers in one village cluster

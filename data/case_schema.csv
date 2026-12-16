@@ -1,2 +1,2 @@
 case_id,date,crop,district_region,language,channel,problem_type,likely_problem,confidence,expert_agreed,advice_followed,outcome_reported,notes
-EXAMPLE-001,2026-07-01,paddy,punjab-central,pa,whatsapp,photo,stem_borer_suspected,medium,yes,yes,improving_after_5_days,"Anonymised example row — replace with real consented cases. Never put names, phone numbers or exact locations in this file."
+EXAMPLE-001,2026-07-01,paddy,punjab-central,pa,app,photo,stem_borer_suspected,medium,yes,yes,improving_after_5_days,"Anonymised example row — replace with real consented cases. Never put names, phone numbers or exact locations in this file."

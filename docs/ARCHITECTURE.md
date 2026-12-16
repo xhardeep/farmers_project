@@ -1,16 +1,16 @@
 # Architecture (v0 — deliberately simple)
 
-Design rule: **WhatsApp-first, provider-agnostic, human-in-the-loop.**
+Design rule: **Map-first PWA, provider-agnostic data sources, human-in-the-loop.**
 No farmer should ever need to install an app or type English.
 
 ## Flow
 
 ```
-Farmer (WhatsApp voice note / photo / text, any language)
+Farmer (app: field pin on map + voice note / photo / text, any language)
         │
         ▼
-1. INTAKE ── WhatsApp Business API (provider interchangeable:
-             e.g. Interakt / WATI / official API / manual in pilot)
+1. INTAKE ── Farmers Project PWA (field pin saved on-device;
+             manual human+AI in pilot, automated later)
         │
         ▼
 2. UNDERSTAND ── speech-to-text (Whisper-class, self-hostable)
@@ -38,7 +38,7 @@ Farmer (WhatsApp voice note / photo / text, any language)
 
 | Layer | Choice | Why |
 |---|---|---|
-| Channel | WhatsApp (SMS/IVR later) | Where farmers already are |
+| Channel | Installable PWA (SMS/IVR later) | One link, Android + iOS, ~60 KB, offline |
 | Voice | Whisper-class STT + TTS | Voice-first = literacy-proof |
 | Brain | Any major LLM via API, swappable | No vendor lock-in; prompts are ours (`prompts/`) |
 | Vision | Vision LLM + growing local dataset | Local crop/disease photos beat generic models |

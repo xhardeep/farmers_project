@@ -9,7 +9,7 @@ unclear, or missing, that report is more valuable than code.
 - **Agronomists / extension officers / experienced farmers:** join the verification
   rota — every AI diagnosis in the pilot is human-checked. Review `prompts/diagnosis.md`.
 - **Developers:** pick an issue, open a PR against the architecture in
-  `docs/ARCHITECTURE.md`. Keep it simple, WhatsApp-first, provider-agnostic.
+  `docs/ARCHITECTURE.md`. Keep it simple, map-first PWA, provider-agnostic data sources.
 - **Translators:** improve prompts and voice scripts in your language — dialect matters.
 - **Designers/writers:** plain-language explanations a farmer can act on in 30 seconds.
 
