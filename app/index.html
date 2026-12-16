@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farmers Project — ਕਿਸਾਨ ਐਪ | Punjab Wheat &amp; Rice</title>
+<meta name="description" content="Free farmer app for Punjab: weather, crop photo help, mandi info, seasonal calendar for wheat and rice. Punjabi first.">
+<meta name="theme-color" content="#1b5e20">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="icon.svg" alt="" class="logo">
+    <div>
+      <h1>ਕਿਸਾਨ ਐਪ</h1>
+      <p>Farmers Project · Punjab</p>
+    </div>
+  </div>
+  <button id="installBtn" class="install" hidden>📲 ਇੰਸਟਾਲ ਕਰੋ</button>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="crop-switch" role="tablist" aria-label="Crop">
+      <button class="crop-btn active" data-crop="rice">🌾 ਝੋਨਾ <small>Rice</small></button>
+      <button class="crop-btn" data-crop="wheat">🌾 ਕਣਕ <small>Wheat</small></button>
+    </div>
+
+    <article class="card hero">
+      <h2 id="seasonTitle">ਇਸ ਮਹੀਨੇ ਦਾ ਕੰਮ</h2>
+      <p id="seasonText" class="big"></p>
+      <p id="seasonMonth" class="muted"></p>
+    </article>
+
+    <article class="card">
+      <h2>🌦️ ਅੱਜ ਦਾ ਮੌਸਮ <small>Weather</small>
+        <button id="locateBtn" class="linkbtn" type="button">📍 ਮੇਰੀ ਥਾਂ</button></h2>
+      <div id="weatherMini" class="muted">ਮੌਸਮ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</div>
+      <p id="sprayAdvice" class="advice"></p>
+    </article>
+
+    <article class="card">
+      <h2>⚡ ਤੁਰੰਤ ਮਦਦ <small>Quick help</small></h2>
+      <div class="quick">
+        <button class="quick-btn" data-go="diagnose">📸<span>ਫੋਟੋ ਜਾਂਚ</span><small>Crop photo help</small></button>
+        <button class="quick-btn" data-go="mandi">📈<span>ਮੰਡੀ ਭਾਅ</span><small>Prices &amp; MSP</small></button>
+        <button class="quick-btn" data-go="info">🗓️<span>ਫਸਲ ਕੈਲੰਡਰ</span><small>Season calendar</small></button>
+        <a class="quick-btn" id="waHelp1" href="#" target="_blank" rel="noopener">💬<span>WhatsApp ਮਦਦ</span><small>Expert help</small></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- WEATHER -->
+  <section class="view" id="view-weather">
+    <article class="card">
+      <h2>🌦️ ਮੌਸਮ <small>Weather — next 3 days</small></h2>
+      <div id="weatherFull" class="muted">ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</div>
+      <p class="muted small">ਸਰੋਤ: Open-Meteo · Offline ਹੋਣ ਤੇ ਪੁਰਾਣੀ ਜਾਣਕਾਰੀ ਦਿਖੇਗੀ।</p>
+    </article>
+    <article class="card">
+      <h2>🚜 ਖੇਤ ਲਈ ਸਲਾਹ</h2>
+      <ul id="wxTips" class="tips"></ul>
+    </article>
+  </section>
+
+  <!-- DIAGNOSE -->
+  <section class="view" id="view-diagnose">
+    <article class="card">
+      <h2>📸 ਫਸਲ ਦੀ ਫੋਟੋ <small>Photo help</small></h2>
+      <p>ਸਾਫ਼ ਫੋਟੋ ਲਓ: ਪੱਤੇ ਦੇ ਨੇੜੇ ਰੌਸ਼ਨੀ ਵਿੱਚ, ਇੱਕ ਫੋਟੋ ਪੱਤੇ ਦੀ, ਇੱਕ ਪੂਰੇ ਪੌਦੇ ਦੀ।</p>
+      <label class="photo-box">
+        <input type="file" id="photoInput" accept="image/*" capture="environment">
+        <span id="photoLabel">📷 ਫੋਟੋ ਚੁਣੋ / ਖਿੱਚੋ</span>
+        <img id="photoPreview" alt="ਤੁਹਾਡੀ ਫੋਟੋ" hidden>
+      </label>
+
+      <h3>ਕੀ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ? <small>What do you see?</small></h3>
+      <div class="checks" id="symptoms">
+        <label><input type="checkbox" value="yellow"> 🍂 ਪੱਤੇ ਪੀਲੇ</label>
+        <label><input type="checkbox" value="holes"> 🐛 ਕੀੜਿਆਂ ਦੇ ਛੇਦ / ਖਾਧੇ ਪੱਤੇ</label>
+        <label><input type="checkbox" value="spots"> ⚫ ਪੱਤਿਆਂ ਤੇ ਧੱਬੇ</label>
+        <label><input type="checkbox" value="wilt"> 🥀 ਪੌਦਾ ਮੁਰਝਾਇਆ / ਡਿੱਗਿਆ</label>
+        <label><input type="checkbox" value="slow"> 📏 ਵਾਧਾ ਹੌਲੀ ਹੈ</label>
+      </div>
+
+      <button id="diagnoseBtn" class="cta">🔍 ਸਲਾਹ ਲਓ</button>
+      <div id="diagResult" class="result" hidden></div>
+      <p class="warn">⚠️ ਇਹ ਆਮ ਜਾਣਕਾਰੀ ਹੈ, ਪੱਕੀ ਦਵਾਈ ਸਲਾਹ ਨਹੀਂ। ਛਿੜਕਾਅ ਤੋਂ ਪਹਿਲਾਂ ਲੇਬਲ ਪੜ੍ਹੋ ਅਤੇ ਸਥਾਨਕ ਡੀਲਰ / KVK ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ।</p>
+      <a id="waHelp2" class="cta secondary" href="#" target="_blank" rel="noopener">💬 ਮਾਹਿਰ ਨੂੰ WhatsApp ਕਰੋ</a>
+    </article>
+  </section>
+
+  <!-- MANDI -->
+  <section class="view" id="view-mandi">
+    <article class="card">
+      <h2>📈 ਮੰਡੀ ਭਾਅ <small>MSP — check official rate before selling</small></h2>
+      <div class="price-row"><span>🌾 ਕਣਕ (Wheat) MSP</span><strong>₹2,425 / ਕੁਇੰਟਲ</strong></div>
+      <div class="price-row"><span>🌾 ਝੋਨਾ (Paddy, common) MSP</span><strong>₹2,383 / ਕੁਇੰਟਲ</strong></div>
+      <p class="muted small">2025–26 ਸੀਜ਼ਨ ਦੇ ਸਰਕਾਰੀ ਭਾਅ। ਵੇਚਣ ਤੋਂ ਪਹਿਲਾਂ ਨੇੜਲੀ ਮੰਡੀ / ਸਰਕਾਰੀ ਸੂਚਨਾ ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ। ਰੋਜ਼ਾਨਾ ਮੰਡੀ ਭਾਅ ਜਲਦੀ ਲਾਈਵ ਆਉਣਗੇ।</p>
+    </article>
+    <article class="card">
+      <h2>💡 ਸੋਚ ਕੇ ਵੇਚੋ</h2>
+      <ul class="tips">
+        <li>ਘੱਟੋ-ਘੱਟ 2 ਮੰਡੀਆਂ ਦੇ ਭਾਅ ਪੁੱਛੋ।</li>
+        <li>ਨਮੀ (moisture) ਜ਼ਿਆਦਾ ਹੋਵੇ ਤਾਂ ਭਾਅ ਘਟਦਾ ਹੈ — ਸੁਕਾ ਕੇ ਲਿਆਓ।</li>
+        <li>ਭਾਰ ਤੋਲ ਤੁਹਾਡੇ ਸਾਹਮਣੇ ਕਰਵਾਓ, ਪਰਚੀ ਸੰਭਾਲੋ।</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- INFO -->
+  <section class="view" id="view-info">
+    <article class="card">
+      <h2>🗓️ ਫਸਲ ਕੈਲੰਡਰ <small id="calCropLabel">ਝੋਨਾ</small></h2>
+      <div id="calendar"></div>
+    </article>
+    <article class="card">
+      <h2>🏛️ ਸਰਕਾਰੀ ਮਦਦ <small>Schemes &amp; helplines</small></h2>
+      <ul class="tips">
+        <li><strong>PM-KISAN:</strong> ਸਾਲਾਨਾ ₹6,000 — pmkisan.gov.in ਤੇ ਸਥਿਤੀ ਦੇਖੋ।</li>
+        <li><strong>ਕਿਸਾਨ ਕਾਲ ਸੈਂਟਰ:</strong> 1800-180-1551 (ਮੁਫ਼ਤ)</li>
+        <li><strong>PM-KISAN ਹੈਲਪਲਾਈਨ:</strong> 155261</li>
+        <li>ਫਸਲ ਬੀਮਾ, ਮੁਆਵਜ਼ਾ ਅਤੇ ਸਕੀਮਾਂ ਦੀ ਜਾਣਕਾਰੀ ਲਈ ਪਟਵਾਰੀ / ਅਗਰਿਕਲਚਰ ਦਫ਼ਤਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।</li>
+      </ul>
+      <p class="muted small">ਨੰਬਰ ਬਦਲ ਸਕਦੇ ਹਨ — ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਸਰਕਾਰੀ ਵੈੱਬਸਾਈਟ ਤੇ ਪੁਸ਼ਟੀ ਕਰੋ।</p>
+    </article>
+    <article class="card">
+      <h2>🌾 Farmers Project ਬਾਰੇ</h2>
+      <p>ਇਹ ਐਪ ਮੁਫ਼ਤ ਅਤੇ ਓਪਨ-ਸੋਰਸ ਹੈ। ਕੋਈ ਵੀ ਇਸ ਨੂੰ ਆਪਣੇ ਪਿੰਡ/ਇਲਾਕੇ ਲਈ ਵਰਤ ਸਕਦਾ ਹੈ।</p>
+      <a href="https://github.com/xhardeep/farmers_project" target="_blank" rel="noopener">GitHub: xhardeep/farmers_project →</a>
+    </article>
+  </section>
+</main>
+
+<nav class="bottomnav" aria-label="App">
+  <button class="nav-btn active" data-view="home">🏠<span>ਹੋਮ</span></button>
+  <button class="nav-btn" data-view="weather">🌦️<span>ਮੌਸਮ</span></button>
+  <button class="nav-btn" data-view="diagnose">📸<span>ਜਾਂਚ</span></button>
+  <button class="nav-btn" data-view="mandi">📈<span>ਮੰਡੀ</span></button>
+  <button class="nav-btn" data-view="info">ℹ️<span>ਜਾਣਕਾਰੀ</span></button>
+</nav>
+
+<footer>
+  <p>Farmers Project · Free &amp; open source · ਕਿਸਾਨਾਂ ਲਈ, ਕਿਸਾਨਾਂ ਵੱਲੋਂ 🌾</p>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

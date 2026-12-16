@@ -52,6 +52,14 @@ and rice/paddy (Kharif), Punjabi first.** A human + AI team answers farmers manu
 WhatsApp while we learn. Automation comes only after farmers say it works.
 See `docs/ROADMAP.md`.
 
+## 📱 The App — ਕਿਸਾਨ ਐਪ (Android + iPhone, one lightweight PWA)
+
+**Live:** https://xhardeep.github.io/farmers_project/ — open on a phone, tap
+*Install / Add to Home Screen*. ~50 KB, works offline, Punjabi-first.
+
+Weather + spray advice · crop photo help · wheat/rice MSP & mandi info ·
+season calendar · WhatsApp expert help. Details + install guide: [`app/README.md`](app/README.md).
+
 ## Project layout
 
 ```
