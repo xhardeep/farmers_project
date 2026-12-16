@@ -1,12 +1,8 @@
 // Farmers Project — app configuration.
-// Edit these two values for your village/cluster deployment. Everything else
-// works offline / without keys.
+// Edit for your village/cluster deployment. Everything else works offline.
 
 window.FARMERS_CONFIG = {
-  // WhatsApp number (country code + number, digits only) that receives
-  // "expert help" messages. Leave empty to hide WhatsApp buttons.
-  whatsappNumber: "",
-
-  // Default location shown until the farmer taps "ਮੇਰੀ ਥਾਂ" (Ludhiana, Punjab)
+  // Default field location (Ludhiana, Punjab) shown until the farmer taps
+  // their own field on the map. Their choice is saved on their phone.
   defaultLocation: { name: "Ludhiana, Punjab", lat: 30.9010, lon: 75.8573 },
 };

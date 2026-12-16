@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Farmers Project — ਕਿਸਾਨ ਐਪ | Punjab Wheat &amp; Rice</title>
-<meta name="description" content="Free farmer app for Punjab: weather, crop photo help, mandi info, seasonal calendar for wheat and rice. Punjabi first.">
+<meta name="description" content="Free farmer app for Punjab: choose your field on the map, weather & soil for that field, crop photo help, mandi info, seasonal calendar for wheat and rice. Punjabi first.">
 <meta name="theme-color" content="#1b5e20">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -40,29 +40,84 @@
     </article>
 
     <article class="card">
-      <h2>🌦️ ਅੱਜ ਦਾ ਮੌਸਮ <small>Weather</small>
-        <button id="locateBtn" class="linkbtn" type="button">📍 ਮੇਰੀ ਥਾਂ</button></h2>
+      <h2>🌦️ ਤੁਹਾਡੇ ਖੇਤ ਦਾ ਮੌਸਮ <small>Weather at your field</small></h2>
       <div id="weatherMini" class="muted">ਮੌਸਮ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</div>
       <p id="sprayAdvice" class="advice"></p>
+      <button class="linkbtn" data-go="field" type="button">📍 ਖੇਤ ਦੀ ਥਾਂ ਬਦਲੋ →</button>
     </article>
 
     <article class="card">
       <h2>⚡ ਤੁਰੰਤ ਮਦਦ <small>Quick help</small></h2>
       <div class="quick">
+        <button class="quick-btn" data-go="field">📍<span>ਮੇਰਾ ਖੇਤ</span><small>My field map</small></button>
         <button class="quick-btn" data-go="diagnose">📸<span>ਫੋਟੋ ਜਾਂਚ</span><small>Crop photo help</small></button>
         <button class="quick-btn" data-go="mandi">📈<span>ਮੰਡੀ ਭਾਅ</span><small>Prices &amp; MSP</small></button>
         <button class="quick-btn" data-go="info">🗓️<span>ਫਸਲ ਕੈਲੰਡਰ</span><small>Season calendar</small></button>
-        <a class="quick-btn" id="waHelp1" href="#" target="_blank" rel="noopener">💬<span>WhatsApp ਮਦਦ</span><small>Expert help</small></a>
       </div>
+    </article>
+  </section>
+
+  <!-- MY FIELD / MAP -->
+  <section class="view" id="view-field">
+    <article class="card">
+      <h2>📍 ਮੇਰਾ ਖੇਤ <small>Tap the map to place your field</small></h2>
+      <p class="small" style="margin:0 0 10px">ਨਕਸ਼ੇ ਤੇ ਆਪਣੇ ਖੇਤ ਵਾਲੀ ਥਾਂ ਤੇ ਟੈਪ ਕਰੋ। ਅਸੀਂ ਉਸੇ ਥਾਂ ਦਾ ਮੌਸਮ, ਮਿੱਟੀ ਅਤੇ ਆਲੇ-ਦੁਆਲੇ ਦੀ ਜਾਣਕਾਰੀ ਦੇਵਾਂਗੇ। ਨਕਸ਼ੇ ਨੂੰ ਖਿੱਚ ਕੇ (drag) ਵੀ ਘੁੰਮਾ ਸਕਦੇ ਹੋ।</p>
+
+      <div class="mapwrap" id="map" aria-label="Field map">
+        <div class="tiles" id="tiles"></div>
+        <div class="pin" id="mapPin">📍</div>
+        <div class="seg" role="group" aria-label="Map layer">
+          <button type="button" id="layerMap" class="active">🗺️ ਨਕਸ਼ਾ</button>
+          <button type="button" id="layerSat">🛰️ ਸੈਟੇਲਾਈਟ</button>
+        </div>
+        <div class="mapbtns">
+          <button type="button" id="zoomIn" aria-label="Zoom in">＋</button>
+          <button type="button" id="zoomOut" aria-label="Zoom out">－</button>
+          <button type="button" id="gpsBtn" aria-label="My location">🎯</button>
+        </div>
+        <div class="attr" id="mapAttr">© OpenStreetMap contributors</div>
+      </div>
+      <p id="fieldPlace" class="muted small">ਡਿਫੌਲਟ ਥਾਂ: ਲੁਧਿਆਣਾ — ਨਕਸ਼ੇ ਤੇ ਟੈਪ ਕਰਕੇ ਆਪਣਾ ਖੇਤ ਚੁਣੋ।</p>
+      <p class="muted small">🎯 = ਮੇਰੀ ਮੌਜੂਦਾ ਥਾਂ (GPS)। ਚੁਣੀ ਹੋਈ ਥਾਂ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ ਹੋ ਜਾਂਦੀ ਹੈ।</p>
+    </article>
+
+    <article class="card">
+      <h2>🏡 ਖੇਤ ਦੇ ਆਲੇ-ਦੁਆਲੇ <small>Your field, in detail</small></h2>
+      <div class="wx-grid">
+        <div class="wx-cell"><small>ਪਿੰਡ / ਇਲਾਕਾ</small><b id="fiPlace">—</b></div>
+        <div class="wx-cell"><small>ਉਚਾਈ (Elevation)</small><b id="fiElev">—</b></div>
+        <div class="wx-cell"><small>ਮਿੱਟੀ ਨਮੀ (Soil moisture)</small><b id="fiSoilM">—</b></div>
+        <div class="wx-cell"><small>ਮਿੱਟੀ ਤਾਪਮਾਨ</small><b id="fiSoilT">—</b></div>
+      </div>
+      <ul class="tips" id="nearbyList" style="margin-top:10px">
+        <li>ਥਾਂ ਚੁਣਦਿਆਂ ਹੀ ਪਿੰਡ, ਜ਼ਿਲ੍ਹਾ ਅਤੇ ਆਲੇ-ਦੁਆਲੇ ਦੀ ਜਾਣਕਾਰੀ ਇੱਥੇ ਦਿਖੇਗੀ।</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>🌿 ਬਨਸਪਤੀ <small>Vegetation — satellite view</small></h2>
+      <p id="vegTip">ਸੈਟੇਲਾਈਟ ਨਕਸ਼ੇ ਵਿੱਚ ਆਪਣਾ ਖੇਤ ਦੇਖੋ।</p>
+      <ul class="tips">
+        <li><strong>ਹਰਾ ਭਰਾ ਹਿੱਸਾ</strong> = ਚੰਗਾ ਵਾਧਾ, ਪਾਣੀ/ਖਾਦ ਠੀਕ ਹੈ।</li>
+        <li><strong>ਫਿੱਕਾ ਜਾਂ ਪੀਲਾ ਹਿੱਸਾ</strong> = ਸਮੱਸਿਆ ਵਾਲੀ ਥਾਂ — ਉੱਥੇ ਜਾ ਕੇ ਪੌਦੇ ਨੇੜਿਓਂ ਦੇਖੋ।</li>
+        <li><strong>ਖਾਲੀ ਧੱਬੇ</strong> = ਬੀਜ ਨਹੀਂ ਉਗਿਆ ਜਾਂ ਪੌਦੇ ਮਰੇ ਹਨ — ਮੁੜ ਬਿਜਾਈ ਸੋਚੋ।</li>
+      </ul>
+      <p class="muted small">ਸੈਟੇਲਾਈਟ ਤਸਵੀਰਾਂ ਵਿੱਚ ਕੁਝ ਦਿਨ ਪੁਰਾਣੀ ਜਾਣਕਾਰੀ ਹੋ ਸਕਦੀ ਹੈ (ਬੱਦਲਾਂ ਕਰਕੇ)। NDVI ਹਰੇ-ਭਰੇਪਨ ਦਾ ਪੱਕਾ ਨੰਬਰ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ।</p>
+    </article>
+
+    <article class="card">
+      <h2>🌦️ ਇਸ ਖੇਤ ਦਾ ਮੌਸਮ</h2>
+      <p id="fiWx" class="big">—</p>
+      <button class="cta" data-go="weather" type="button">ਪੂਰਾ ਮੌਸਮ ਦੇਖੋ →</button>
     </article>
   </section>
 
   <!-- WEATHER -->
   <section class="view" id="view-weather">
     <article class="card">
-      <h2>🌦️ ਮੌਸਮ <small>Weather — next 3 days</small></h2>
+      <h2>🌦️ ਮੌਸਮ <small>Weather at your field — next 3 days</small></h2>
       <div id="weatherFull" class="muted">ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</div>
-      <p class="muted small">ਸਰੋਤ: Open-Meteo · Offline ਹੋਣ ਤੇ ਪੁਰਾਣੀ ਜਾਣਕਾਰੀ ਦਿਖੇਗੀ।</p>
+      <p class="muted small">ਸਰੋਤ: Open-Meteo · Offline ਹੋਣ ਤੇ ਪੁਰਾਣੀ ਜਾਣਕਾਰੀ ਦਿਖੇਗੀ। ਥਾਂ ਬਦਲਣ ਲਈ "ਮੇਰਾ ਖੇਤ" ਟੈਬ ਵਰਤੋ।</p>
     </article>
     <article class="card">
       <h2>🚜 ਖੇਤ ਲਈ ਸਲਾਹ</h2>
@@ -93,7 +148,6 @@
       <button id="diagnoseBtn" class="cta">🔍 ਸਲਾਹ ਲਓ</button>
       <div id="diagResult" class="result" hidden></div>
       <p class="warn">⚠️ ਇਹ ਆਮ ਜਾਣਕਾਰੀ ਹੈ, ਪੱਕੀ ਦਵਾਈ ਸਲਾਹ ਨਹੀਂ। ਛਿੜਕਾਅ ਤੋਂ ਪਹਿਲਾਂ ਲੇਬਲ ਪੜ੍ਹੋ ਅਤੇ ਸਥਾਨਕ ਡੀਲਰ / KVK ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ।</p>
-      <a id="waHelp2" class="cta secondary" href="#" target="_blank" rel="noopener">💬 ਮਾਹਿਰ ਨੂੰ WhatsApp ਕਰੋ</a>
     </article>
   </section>
 
@@ -141,6 +195,7 @@
 
 <nav class="bottomnav" aria-label="App">
   <button class="nav-btn active" data-view="home">🏠<span>ਹੋਮ</span></button>
+  <button class="nav-btn" data-view="field">📍<span>ਮੇਰਾ ਖੇਤ</span></button>
   <button class="nav-btn" data-view="weather">🌦️<span>ਮੌਸਮ</span></button>
   <button class="nav-btn" data-view="diagnose">📸<span>ਜਾਂਚ</span></button>
   <button class="nav-btn" data-view="mandi">📈<span>ਮੰਡੀ</span></button>

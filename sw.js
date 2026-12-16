@@ -1,5 +1,5 @@
 /* Farmers Project PWA — offline app shell. Bump VERSION to refresh caches. */
-var VERSION = "fp-v1";
+var VERSION = "fp-v2";
 var SHELL = ["./", "index.html", "styles.css", "app.js", "config.js", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", function (e) {
