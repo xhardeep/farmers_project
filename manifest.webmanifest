@@ -1,0 +1,17 @@
+{
+  "name": "Farmers Project — ਕਿਸਾਨ ਐਪ",
+  "short_name": "ਕਿਸਾਨ ਐਪ",
+  "description": "Free farmer app for Punjab wheat & rice: weather, photo help, mandi info, seasonal calendar. Punjabi first.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "pa",
+  "dir": "ltr",
+  "background_color": "#f4f8f1",
+  "theme_color": "#1b5e20",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
